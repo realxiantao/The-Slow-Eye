@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Slow Eye — Hu Xiantao</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@300;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:Inter, sans-serif;
+    background:#0b0c10;
+    color:#ffffff;
+    overflow-x:hidden;
+}
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:25px;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,0.15);
+}
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    letter-spacing:2px;
+    opacity:0.85;
+    transition:0.4s;
+}
+nav a:hover{opacity:1;transform:translateY(-2px)}
+header{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+}
+header h1{
+    font-family:'Cinzel', serif;
+    font-size:120px;
+    letter-spacing:12px;
+    line-height:0.9;
+    margin-bottom:30px;
+    text-shadow:0 25px 80px rgba(0,0,0,0.5);
+    animation:fadeIn 2s ease forwards;
+}
+.logo-line{display:block;}
+.logo-line.small{font-size:48px;letter-spacing:14px;font-family:'Cormorant Garamond',serif;opacity:0.9;}
+.logo-mark{position:absolute;top:30px;left:40px;font-family:'Cinzel',serif;font-size:24px;letter-spacing:6px;opacity:0.9;}
+header p{opacity:0.9;animation:fadeIn 3s ease forwards;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+section{padding:140px 6%;}
+.section-title{font-family:'Playfair Display',serif;font-size:44px;margin-bottom:80px;text-align:center;}
+.gallery{
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+}
+.gallery-item{
+    position:relative;
+    overflow:hidden;
+    height:80vh;
+    cursor:pointer;
+    perspective:1000px;
+}
+.gallery-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:8px;
+    transition:transform 0.8s ease, filter 0.8s ease;
+    transform:scale(1);
+    filter:brightness(0.85);
+}
+.gallery-item:hover img{
+    transform:scale(1.08) rotate(0.3deg);
+    filter:brightness(1);
+}
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+    gap:40px;
+}
+iframe{width:100%;height:260px;border:none;border-radius:10px;transform:scale(0.98);transition:0.6s;box-shadow:0 20px 50px rgba(0,0,0,0.25);}
+iframe:hover{transform:scale(1);}
+.about{max-width:720px;line-height:1.9;font-size:18px;margin:auto;text-align:center;}
+footer{padding:80px;text-align:center;letter-spacing:2px;opacity:0.85;}
+@media(max-width:900px){.gallery-item{height:60vh}}
+@media(max-width:600px){.gallery-item{height:50vh}header h1{font-size:56px}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="logo-mark">TSE</div>
+<nav>
+<a href="#work">Photography</a>
+<a href="#vlog">Vlog</a>
+<a href="#about">About</a>
+</nav>
+<header>
+<h1>
+<span class="logo-line">THE SLOW</span>
+<span class="logo-line small">EYE</span>
+</h1>
+<p>Observing the world at a slower pace — by Hu Xiantao</p>
+</header>
+<section id="work">
+<h2 class="section-title">Photography</h2>
+<div class="gallery">
+<div class="gallery-item"><img src="https://picsum.photos/1200/800?1"></div>
+<div class="gallery-item"><img src="https://picsum.photos/1200/900?2"></div>
+<div class="gallery-item"><img src="https://picsum.photos/1200/850?3"></div>
+<div class="gallery-item"><img src="https://picsum.photos/1200/820?4"></div>
+<div class="gallery-item"><img src="https://picsum.photos/1200/830?5"></div>
+<div class="gallery-item"><img src="https://picsum.photos/1200/880?6"></div>
+<div class="gallery-item"><img src="https://picsum.photos/1200/870?7"></div>
+<div class="gallery-item"><img src="https://picsum.photos/1200/860?8"></div>
+</div>
+</section>
+<section id="vlog">
+<h2 class="section-title">Vlog</h2>
+<div class="video-grid">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+</div>
+</section>
+<section id="about">
+<h2 class="section-title">About</h2>
+<p class="about">
+The Slow Eye is a visual journal by Hu Xiantao. It is built on the idea that meaningful images appear only when we slow down enough to truly observe. Through photography and moving images, this project captures quiet streets, unnoticed gestures, shifting light, and fragments of everyday life. Rather than chasing spectacle, The Slow Eye focuses on subtle moments — the pause between movements, the atmosphere of a place, and the emotions hidden in ordinary scenes. Each image is an attempt to look longer, feel deeper, and remember the world as it quietly unfolds.
+</p>
+</section>
+<footer>
+© 2026 Hu Xiantao — The Slow Eye
+</footer>
+<script>
+const canvas=document.getElementById("bg"),ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<150;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+0.5,dx:(Math.random()-0.5)*0.5,dy:(Math.random()-0.5)*0.5,hue:Math.random()*360})}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.x+=p.dx;p.y+=p.dy;if(p.x<0||p.x>canvas.width)p.dx*=-1;if(p.y<0||p.y>canvas.height)p.dy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`hsla(${p.hue},80%,70%,0.7)`;ctx.fill();});requestAnimationFrame(animate)}
+animate();
+window.addEventListener("resize",()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight});
+</script>
+</body>
+</html>
